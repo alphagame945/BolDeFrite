@@ -8,21 +8,6 @@ from threading import Thread
 from utils.config import TOKEN
 from utils.logger import setup_logger
 
-app = Flask('')
-
-@app.route('/')
-def home():
-    return "Bot actif"
-
-def run():
-    port = int(os.environ.get("PORT", 10000))
-    app.run(host='0.0.0.0', port=port)
-
-def keep_alive():
-    t = Thread(target=run)
-    t.daemon = True
-    t.start()
-
 logger = setup_logger()
 
 class MyBot(commands.Bot):
@@ -51,7 +36,6 @@ async def on_ready():
     logger.info(f"Connecté en tant que {bot.user}")
 
 if TOKEN:
-    keep_alive()
     bot.run(TOKEN)
 else:
     logger.error("Token manquant.")
